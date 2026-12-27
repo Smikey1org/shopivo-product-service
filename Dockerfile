@@ -1,5 +1,8 @@
 FROM maven:3.9.11-eclipse-temurin-21-alpine AS builder
 
+# Update Alpine OS packages
+RUN apk update && apk upgrade --no-cache
+
 WORKDIR /myapp
 
 COPY pom.xml .
@@ -28,6 +31,9 @@ RUN --mount=type=cache,target=/root/.m2 \
     # `mvn package` --> this build executable jar file
 
 FROM eclipse-temurin:21-jre-alpine
+
+# Update Alpine OS packages
+RUN apk update && apk upgrade --no-cache
 
 WORKDIR /myapp
 

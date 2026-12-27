@@ -12,14 +12,15 @@ public class HealthController {
     public Map<String, String> init() {
         return Map.of(
                 "status", "ok",
-                "message", "Welcome to Product API",
+                "message", "Welcome to Shopivo Product API",
                 "service", "shopivo-product-service",
                 "language", "Java",
+                "database", "PostgresSQL",
                 "framework", "Spring Boot");
     }
 
     @GetMapping("/health")
     public Map<String, String> health() {
-        return Map.of("service", "product", "status", "ok");
+        return Map.of("service", "shopivo-product-service", "status", "ok");
     }
 }

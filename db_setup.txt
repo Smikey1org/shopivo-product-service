@@ -2,6 +2,16 @@ CREATE USER product_user WITH PASSWORD 'product_123';
 CREATE DATABASE product OWNER product_user;
 ALTER ROLE product_user CREATEDB;
 
+docker run -d \
+  --name shopivo-rabbitmq \
+  --hostname shopivo-rabbitmq \
+  -p 5672:5672 \
+  -p 15672:15672 \
+  -e RABBITMQ_DEFAULT_USER=guest \
+  -e RABBITMQ_DEFAULT_PASS=guest \
+  rabbitmq:4-management
+
+  
 docker run -dit \
   --name shopivo-product \
   --network shopivo-network \
@@ -13,3 +23,9 @@ docker run -dit \
   -p 5002:5002 \
   product-service:latest
 
+
+To run the project:
+mvn clean install
+mvn clean verify
+mvn -U dependency:resolve
+mvn spring-boot:run

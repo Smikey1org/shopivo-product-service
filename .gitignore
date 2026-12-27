@@ -50,3 +50,5 @@ application-local.yml
 application-secret.properties
 application-secret.yaml
 application-secret.yml
+
+db_setup.txt

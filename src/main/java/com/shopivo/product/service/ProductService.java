@@ -25,7 +25,7 @@ public class ProductService {
 
     public ProductResponse findById(UUID id) {
         return toResponse(repository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("Product not found")));
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found")));
     }
 
     public ProductResponse create(ProductRequest request) {
@@ -36,7 +36,7 @@ public class ProductService {
 
     public ProductResponse update(UUID id, ProductRequest request) {
         Product product = repository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("Product not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found"));
 
         apply(product, request);
         return toResponse(repository.save(product));
@@ -62,9 +62,8 @@ public class ProductService {
 
     private ProductResponse toResponse(Product p) {
         return new ProductResponse(
-            p.getId(), p.getName(), p.getSlug(), p.getDescription(),
-            p.getPrice(), p.getStock(), p.getImageUrl(), p.getActive(),
-            p.getCreatedAt(), p.getUpdatedAt()
-        );
+                p.getId(), p.getName(), p.getSlug(), p.getDescription(),
+                p.getPrice(), p.getStock(), p.getImageUrl(), p.getActive(),
+                p.getCreatedAt(), p.getUpdatedAt());
     }
 }
