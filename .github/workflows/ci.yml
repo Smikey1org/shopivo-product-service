@@ -286,8 +286,8 @@ jobs:
       - name: Generate Image Tag
         id: image-tag
         run: |
-          echo "tag=${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
-          echo "tag=${GITHUB_SHA}"
+          echo "tag=sha-${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+          echo "tag=sha-${GITHUB_SHA}"
 
       # ---------------------------------------------
       # DOCKER LOGIN
