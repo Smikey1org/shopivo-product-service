@@ -1,0 +1,20 @@
+
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: shopivo-product-service
+  description: Product microservice built with Java, Spring Boot, PostgreSQL and RabbitMQ.
+  links:
+    - title: Product API
+      url: http://product.shopivo.online
+  annotations:
+    github.com/project-slug: Smikey1org/shopivo-product-service
+    backstage.io/techdocs-ref: dir:.
+spec:
+  # Allowed: service, website, library
+  type: service
+
+  owner: shopivo-product-team
+
+  # Allowed: experimental, production, deprecated
+  lifecycle: deprecated
